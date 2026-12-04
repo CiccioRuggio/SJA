@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app_router.dart';
 import '../models/destination.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -76,12 +77,16 @@ class DetailScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Center(
               child: TextButton(
-                onPressed: () => Navigator.pop(context),
+                // onPressed: () => Navigator.pop(context),
+                onPressed: () => Navigator.popUntil(
+                  context,
+                  ModalRoute.withName(AppRouter.home),
+                ),
                 style: ButtonStyle(
                   backgroundColor: WidgetStateProperty.all<Color>(Colors.teal),
                   foregroundColor: WidgetStateProperty.all<Color>(Colors.white),
                 ),
-                child: const Text('Torna alle destinazioni'),
+                child: const Text('Torna alla home'),
               ),
             ),
           ],
